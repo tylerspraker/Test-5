@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#221136" />
+  <title>Tango Allergen Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero" aria-labelledby="page-title">
+      <nav class="topbar" aria-label="Site header">
+        <a class="logo" href="#top" aria-label="Allergen Guide Home">
+          <span class="logo-mark">T</span>
+          <span class="logo-text">Tango Allergy Guide</span>
+        </a>
+        <button class="ghost-button" id="reset-button" type="button">Reset</button>
+      </nav>
+
+      <section class="hero-card" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">Guest-friendly menu filter</p>
+          <h1 id="page-title">Find allergy-friendly menu options fast.</h1>
+          <p class="hero-subtitle">
+            Tap an allergen (or multiple allergens) below to instantly see which menu items contain it and which items do not.
+          </p>
+        </div>
+
+        <div class="hero-panel" aria-label="Current selection summary">
+          <span class="panel-label">Selected allergen(s)</span>
+          <strong id="selected-allergen">Wheat</strong>
+          <span class="panel-note" id="selected-note">Showing Wheat results</span>
+        </div>
+      </section>
+    </header>
+
+    <main class="content">
+      <section class="controls-card" aria-labelledby="allergen-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Step 1</p>
+            <h2 id="allergen-heading">Choose an allergen</h2>
+          </div>
+          <span class="small-pill" id="item-total">0 menu items</span>
+        </div>
+
+        <div class="allergen-grid" id="allergen-buttons" role="list" aria-label="Allergen filters"></div>
+
+        <label class="search-wrap" for="menu-search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="menu-search" type="search" placeholder="Search menu items, like tacos, shrimp, pizza..." autocomplete="off" />
+        </label>
+      </section>
+
+      <section class="status-grid" aria-label="Allergen counts">
+        <article class="stat-card safe-stat">
+          <span class="stat-label">Does not contain</span>
+          <strong id="free-count">0</strong>
+          <span class="stat-caption">items without the selected allergen(s)</span>
+        </article>
+        <article class="stat-card danger-stat">
+          <span class="stat-label">Contains</span>
+          <strong id="contains-count">0</strong>
+          <span class="stat-caption">items to review carefully</span>
+        </article>
+      </section>
+
+      <section class="results-shell" aria-labelledby="results-heading">
+        <div class="section-heading results-heading-row">
+          <div>
+            <p class="eyebrow">Step 2</p>
+            <h2 id="results-heading">Review your results</h2>
+          </div>
+        </div>
+
+        <div class="results-grid">
+          <article class="result-card free-card" id="free-section">
+            <header class="result-card-header">
+              <div>
+                <p class="card-kicker">May be options</p>
+                <h3>Does not contain selected allergen(s)</h3>
+              </div>
+              <span class="result-count" id="free-count-small">0</span>
+            </header>
+            <div class="result-list" id="free-list"></div>
+          </article>
+
+          <article class="result-card contains-card" id="contains-section">
+            <header class="result-card-header">
+              <div>
+                <p class="card-kicker">Avoid / Ask server</p>
+                <h3>Contains selected allergen(s)</h3>
+              </div>
+              <span class="result-count" id="contains-count-small">0</span>
+            </header>
+            <div class="result-list" id="contains-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="disclaimer" aria-label="Allergy disclaimer">
+        <strong>Important:</strong>
+        <span>Always tell your server about allergies before ordering. Ingredient lists can change, and cross-contact may be possible.</span>
+      </section>
+    </main>
+  </div>
+
+
+  <div class="sticky-results-bar" id="sticky-results-bar" aria-live="polite">
+    <div class="sticky-results-copy">
+      <strong id="selected-count-label">No allergens selected</strong>
+      <span>Select all allergens that apply, then review your results.</span>
+    </div>
+    <button class="view-results-button" id="view-results-button" type="button">View Results</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
